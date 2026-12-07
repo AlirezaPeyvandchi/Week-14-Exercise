@@ -1,15 +1,11 @@
+import { useContacts } from "../context/ContactContext";
 import ContactItem from "./ContactItem";
 
 import styles from "./ContactsList.module.css";
 
-function ContactsList({
-  contacts,
-  deleteHandler,
-  selectHandler,
-  selectedContacts,
-  isSelecting,
-  openDeleteModalHandler
-}) {
+function ContactsList({ openDeleteModalHandler }) {
+  const { contacts } = useContacts();
+
   return (
     <div className={styles.container}>
       <h3>ContactsList</h3>
@@ -19,10 +15,6 @@ function ContactsList({
             <ContactItem
               key={contact.id}
               data={contact}
-              deleteHandler={deleteHandler}
-              selectHandler={selectHandler}
-              selectedContacts={selectedContacts}
-              isSelecting={isSelecting}
               openDeleteModalHandler={openDeleteModalHandler}
             />
           ))}

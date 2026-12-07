@@ -1,17 +1,13 @@
-// import { useState } from 'react'
-// import heroImg from './assets/hero.png'
-// import reactLogo from './assets/react.svg'
-// import viteLogo from './assets/vite.svg'
-
 import Contacts from "./components/Contacts";
-import Header from "./components/header";
+import Header from "./components/Header";
+import { ContactProvider } from "./context/ContactContext";
 
 function App() {
   return (
-    <>
+    <ContactProvider>
       <Header />
       <Contacts />
-    </>
+    </ContactProvider>
   );
 }
 

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useContacts } from "../context/ContactContext";
 import { v4 } from "uuid";
 
 import ContactsList from "./ContactsList";
@@ -7,7 +8,15 @@ import inputs from "../constants/inputs";
 import styles from "./Contacts.module.css";
 
 function Contacts() {
-  const [contacts, setContacts] = useState([]);
+  const {
+    contacts,
+    setContacts,
+    selectedContacts,
+    setSelectedContacts,
+    isSelecting,
+    startSelectingHandler,
+    cancelSelectingHandler,
+  } = useContacts();
   const [alert, setAlert] = useState("");
   const [contact, setContact] = useState({
     id: "",
@@ -16,8 +25,6 @@ function Contacts() {
     email: "",
     phone: "",
   });
-  const [selectedContacts, setSelectedContacts] = useState([]);
-  const [isSelecting, setIsSelecting] = useState(false);
   const [deleteModal, setDeleteModal] = useState({
     isOpen: false,
     contactId: null,
@@ -93,28 +100,8 @@ function Contacts() {
     );
 
     if (newContacts.length <= 2) {
-      setIsSelecting(false);
-      setSelectedContacts([]);
+      cancelSelectingHandler();
     }
-  };
-
-  const selectHandler = (id) => {
-    setSelectedContacts((selectedContacts) => {
-      if (selectedContacts.includes(id)) {
-        return selectedContacts.filter((contactId) => contactId !== id);
-      } else {
-        return [...selectedContacts, id];
-      }
-    });
-  };
-
-  const startSelectingHandler = () => {
-    setIsSelecting(true);
-  };
-
-  const cancelSelectingHandler = () => {
-    setIsSelecting(false);
-    setSelectedContacts([]);
   };
 
   const openDeleteModalHandler = (id = null) => {
@@ -140,8 +127,7 @@ function Contacts() {
       );
 
       setContacts(newContacts);
-      setSelectedContacts([]);
-      setIsSelecting(false);
+      cancelSelectingHandler();
     }
 
     closeDeleteModalHandler();
@@ -199,11 +185,6 @@ function Contacts() {
         </div>
       )}
       <ContactsList
-        contacts={contacts}
-        deleteHandler={deleteHandler}
-        selectHandler={selectHandler}
-        selectedContacts={selectedContacts}
-        isSelecting={isSelecting}
         openDeleteModalHandler={openDeleteModalHandler}
       />
       {deleteModal.isOpen && (

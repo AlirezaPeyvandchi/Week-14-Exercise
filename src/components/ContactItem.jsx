@@ -1,12 +1,11 @@
 import styles from "./ContactItem.module.css";
+import { useContacts } from "../context/ContactContext";
 
 function ContactItem({
   data: { id, name, lastName, email, phone },
-  selectHandler,
-  selectedContacts,
-  isSelecting,
   openDeleteModalHandler,
 }) {
+  const { selectedContacts, isSelecting, selectHandler } = useContacts();
   return (
     <li className={styles.item}>
       {isSelecting && (
